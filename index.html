@@ -20,6 +20,7 @@
       --blanco: #FFFFFF;
       --rosado-fondo: #FBF4F2;
       --rosado-tarjeta: #FFFDFC;
+      --logo-fondo: #3C233A;
       --morado: #341842;
       --morado-oscuro: #210D2B;
       --nude: #EABFA9;
@@ -161,7 +162,7 @@
       opacity: 0.72;
     }
 
-    /* Banner carrusel automático: pestaña 1 morada con logo centrado + botón rosado, pestaña 2 frase en morado + botón rosado */
+    /* Banner carrusel con mismo color del logo */
     .hero-wrap {
       max-width: 1160px;
       margin: 0 auto;
@@ -170,9 +171,9 @@
 
     .hero-carousel {
       position: relative;
-      background: var(--morado-oscuro);
+      background: var(--logo-fondo);
       border-radius: 4px;
-      min-height: 400px;
+      min-height: 410px;
       padding: 36px 24px 44px;
       display: flex;
       flex-direction: column;
@@ -197,11 +198,10 @@
     }
 
     .hero-banner-logo {
-      width: min(230px, 64vw);
+      width: min(235px, 64vw);
       height: auto;
-      max-height: 240px;
+      max-height: 245px;
       object-fit: contain;
-      border-radius: 6px;
       display: block;
     }
 
@@ -217,7 +217,7 @@
 
     .hero-cta-nude {
       background: var(--nude);
-      color: var(--morado-oscuro);
+      color: var(--logo-fondo);
       border: none;
       border-radius: 4px;
       padding: 10px 24px;
@@ -481,11 +481,11 @@
       border-color: var(--morado);
     }
 
-    /* Overlay y Cajones laterales estilo KLO */
+    /* Overlay y Cajones laterales */
     .overlay {
       position: fixed;
       inset: 0;
-      background: rgba(20, 12, 24, 0.45);
+      background: rgba(20, 12, 24, 0.42);
       opacity: 0;
       pointer-events: none;
       transition: opacity 0.22s ease;
@@ -503,7 +503,7 @@
       left: 0;
       width: min(320px, 86vw);
       height: 100vh;
-      background: var(--morado-oscuro);
+      background: var(--logo-fondo);
       color: var(--blanco);
       z-index: 75;
       padding: 24px 22px;
@@ -564,7 +564,7 @@
       color: var(--nude);
     }
 
-    /* Carrito lateral derecho estilo KLO */
+    /* Carrito lateral derecho: moderado en PC y no pantalla completa en teléfono */
     .cart-drawer {
       position: fixed;
       top: 0;
@@ -586,11 +586,35 @@
       transform: translateX(0);
     }
 
+    @media (max-width: 640px) {
+      .cart-drawer {
+        top: 66px;
+        right: 12px;
+        width: min(320px, calc(100vw - 24px));
+        height: auto;
+        max-height: 70vh;
+        border-radius: 12px;
+        border: 1px solid var(--borde);
+        box-shadow: 0 14px 32px rgba(33, 13, 43, 0.18);
+        padding: 18px 16px;
+        transform: translateY(-10px);
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.2s ease, transform 0.24s ease;
+      }
+
+      .cart-drawer.active {
+        transform: translateY(0);
+        opacity: 1;
+        pointer-events: auto;
+      }
+    }
+
     .cart-header {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding-bottom: 16px;
+      padding-bottom: 14px;
       border-bottom: 1px solid var(--borde);
       font-family: var(--font-sans);
       font-size: 12px;
@@ -603,7 +627,8 @@
     .cart-list {
       flex: 1;
       overflow-y: auto;
-      margin: 16px 0;
+      margin: 14px 0;
+      max-height: 240px;
       display: flex;
       flex-direction: column;
       gap: 10px;
@@ -613,7 +638,7 @@
       background: var(--rosado-fondo);
       border: 1px solid var(--borde);
       border-radius: 6px;
-      padding: 11px 12px;
+      padding: 10px 12px;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -622,7 +647,7 @@
 
     .cart-footer {
       border-top: 1px solid var(--borde);
-      padding-top: 16px;
+      padding-top: 14px;
     }
 
     .cart-total-row {
@@ -634,7 +659,7 @@
       letter-spacing: 0.14em;
       text-transform: uppercase;
       color: var(--morado);
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
 
     /* Modal conservado */
@@ -1185,7 +1210,7 @@
       count.textContent = String(units);
 
       if (!cart.length) {
-        list.innerHTML = '<p style="font-size:12px; color:#6A5D70; margin-top:14px;">Tu carrito está vacío.</p>';
+        list.innerHTML = '<p style="font-size:12px; color:#6A5D70; margin-top:12px;">Tu carrito está vacío.</p>';
         totalEl.textContent = "$0.00";
         return;
       }
