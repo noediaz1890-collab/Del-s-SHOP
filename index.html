@@ -99,26 +99,23 @@
     .topbar-left {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 14px;
     }
 
-    .icon-circle-btn {
-      width: 34px;
-      height: 34px;
-      border-radius: 50%;
-      background: var(--blanco);
-      border: 1px solid var(--borde);
+    .icon-btn {
+      background: none;
+      border: none;
       color: var(--morado);
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      transition: all 0.22s ease;
+      padding: 5px;
+      transition: opacity 0.2s ease, color 0.2s ease;
     }
 
-    .icon-circle-btn:hover {
-      border-color: var(--nude);
-      background: var(--nude-suave);
+    .icon-btn:hover {
+      opacity: 0.7;
     }
 
     .brand-link {
@@ -145,29 +142,26 @@
     }
 
     .cart-trigger {
-      height: 36px;
-      background: var(--blanco);
-      border: 1px solid var(--borde);
-      border-radius: 999px;
-      padding: 0 14px;
+      background: none;
+      border: none;
+      padding: 5px 6px;
       color: var(--morado);
       cursor: pointer;
       display: inline-flex;
       align-items: center;
-      gap: 8px;
+      gap: 7px;
       font-family: var(--font-sans);
-      font-size: 11.5px;
-      font-weight: 600;
-      letter-spacing: 0.06em;
-      transition: all 0.22s ease;
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.05em;
+      transition: opacity 0.2s ease;
     }
 
     .cart-trigger:hover {
-      border-color: var(--nude);
-      background: var(--nude-suave);
+      opacity: 0.72;
     }
 
-    /* Carrusel automático sin flechas */
+    /* Banner carrusel automático: pestaña 1 morada con logo centrado + botón rosado, pestaña 2 frase en morado + botón rosado */
     .hero-wrap {
       max-width: 1160px;
       margin: 0 auto;
@@ -176,90 +170,77 @@
 
     .hero-carousel {
       position: relative;
-      background: var(--rosado-tarjeta);
-      border: 1px solid var(--borde);
-      border-radius: 14px;
-      padding: 32px 24px 28px;
+      background: var(--morado-oscuro);
+      border-radius: 4px;
+      min-height: 400px;
+      padding: 36px 24px 44px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
       text-align: center;
       overflow: hidden;
+      transition: background 0.35s ease;
+    }
+
+    .hero-carousel.slide-fajas {
+      background: var(--rosado-tarjeta);
+      border: 1px solid var(--borde);
+    }
+
+    .hero-slide-content {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
     }
 
     .hero-banner-logo {
-      width: min(220px, 62vw);
+      width: min(230px, 64vw);
       height: auto;
-      max-height: 220px;
+      max-height: 240px;
       object-fit: contain;
-      border-radius: 10px;
-      margin: 0 auto 14px;
+      border-radius: 6px;
       display: block;
-    }
-
-    .hero-badge {
-      display: inline-block;
-      background: var(--nude-suave);
-      color: var(--morado);
-      border-radius: 999px;
-      padding: 5px 14px;
-      font-size: 10px;
-      font-weight: 600;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      margin-bottom: 10px;
-    }
-
-    .hero-phrase {
-      font-family: var(--font-display);
-      font-size: clamp(28px, 3.8vw, 40px);
-      font-weight: 600;
-      letter-spacing: 0.02em;
-      color: var(--morado);
-      line-height: 1.15;
-      margin-bottom: 8px;
     }
 
     .hero-phrase-fajas {
       font-family: var(--font-display);
-      font-size: clamp(30px, 4.2vw, 44px);
-      font-weight: 600;
+      font-size: clamp(28px, 4vw, 42px);
+      font-weight: 500;
       letter-spacing: 0.02em;
       color: var(--morado);
-      line-height: 1.15;
-      margin-bottom: 10px;
+      line-height: 1.2;
+      max-width: 24ch;
     }
 
-    .hero-sub {
-      max-width: 48ch;
-      margin: 0 auto 18px;
-      font-size: 12.5px;
-      font-weight: 400;
-      line-height: 1.6;
-      color: var(--gris);
-    }
-
-    .hero-cta {
-      background: var(--morado);
-      color: var(--blanco);
-      border: 1px solid var(--morado);
-      border-radius: 999px;
-      padding: 9px 22px;
+    .hero-cta-nude {
+      background: var(--nude);
+      color: var(--morado-oscuro);
+      border: none;
+      border-radius: 4px;
+      padding: 10px 24px;
       font-family: var(--font-sans);
-      font-size: 10.5px;
-      font-weight: 600;
+      font-size: 11px;
+      font-weight: 700;
       letter-spacing: 0.18em;
       text-transform: uppercase;
       cursor: pointer;
-      transition: all 0.22s ease;
+      transition: opacity 0.2s ease, transform 0.2s ease;
     }
 
-    .hero-cta:hover {
-      background: var(--morado-oscuro);
-      border-color: var(--morado-oscuro);
+    .hero-cta-nude:hover {
+      opacity: 0.9;
+      transform: translateY(-1px);
     }
 
     .carousel-dots {
-      margin-top: 16px;
+      position: absolute;
+      bottom: 14px;
+      left: 50%;
+      transform: translateX(-50%);
       display: flex;
-      justify-content: center;
       gap: 8px;
       align-items: center;
     }
@@ -269,17 +250,23 @@
       height: 8px;
       border-radius: 999px;
       border: none;
-      background: var(--nude);
-      opacity: 0.55;
+      background: rgba(234, 191, 169, 0.45);
       cursor: pointer;
       padding: 0;
       transition: all 0.25s ease;
     }
 
     .carousel-dot.active {
-      width: 22px;
+      width: 20px;
+      background: var(--nude);
+    }
+
+    .hero-carousel.slide-fajas .carousel-dot {
+      background: rgba(52, 24, 66, 0.22);
+    }
+
+    .hero-carousel.slide-fajas .carousel-dot.active {
       background: var(--morado);
-      opacity: 1;
     }
 
     /* Categorías centradas */
@@ -494,11 +481,11 @@
       border-color: var(--morado);
     }
 
-    /* Overlay y Cajón de Carrito moderado */
+    /* Overlay y Cajones laterales estilo KLO */
     .overlay {
       position: fixed;
       inset: 0;
-      background: rgba(20, 12, 24, 0.36);
+      background: rgba(20, 12, 24, 0.45);
       opacity: 0;
       pointer-events: none;
       transition: opacity 0.22s ease;
@@ -512,115 +499,142 @@
 
     .menu-drawer {
       position: fixed;
-      top: 14px;
-      left: 14px;
-      width: min(290px, calc(100vw - 28px));
-      max-height: calc(100vh - 28px);
-      height: auto;
-      background: var(--rosado-fondo);
-      border: 1px solid var(--borde);
-      border-radius: 14px;
-      box-shadow: 0 14px 36px rgba(33, 13, 43, 0.14);
+      top: 0;
+      left: 0;
+      width: min(320px, 86vw);
+      height: 100vh;
+      background: var(--morado-oscuro);
+      color: var(--blanco);
       z-index: 75;
-      padding: 20px;
+      padding: 24px 22px;
       display: flex;
       flex-direction: column;
-      gap: 16px;
-      opacity: 0;
-      pointer-events: none;
-      transform: translateY(-10px);
-      transition: opacity 0.22s ease, transform 0.24s ease;
+      justify-content: space-between;
+      transform: translateX(-100%);
+      transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .menu-drawer.active {
-      opacity: 1;
-      pointer-events: auto;
-      transform: translateY(0);
+      transform: translateX(0);
     }
 
-    .menu-brand {
-      font-family: var(--font-display);
-      font-size: 21px;
-      letter-spacing: 0.12em;
-      color: var(--morado);
-      padding-bottom: 12px;
-      border-bottom: 1px solid var(--borde);
+    .menu-header {
       display: flex;
       justify-content: space-between;
       align-items: center;
+      padding-bottom: 18px;
+      margin-bottom: 10px;
+      border-bottom: 1px solid rgba(234, 191, 169, 0.22);
+      font-family: var(--font-sans);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--nude);
     }
 
     .menu-links {
       display: flex;
       flex-direction: column;
-      gap: 12px;
     }
 
     .menu-links a,
     .menu-links button {
       background: none;
       border: none;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
       text-align: left;
       text-decoration: none;
-      color: var(--morado);
+      color: var(--blanco);
       font-family: var(--font-sans);
       font-size: 12px;
       font-weight: 500;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
       cursor: pointer;
-      padding: 3px 0;
-      display: inline-flex;
+      padding: 15px 2px;
+      display: flex;
       align-items: center;
-      gap: 8px;
+      justify-content: space-between;
+      transition: color 0.2s ease;
     }
 
-    /* Carrito en tamaño moderado (no pantalla completa ni gigante) */
+    .menu-links a:hover,
+    .menu-links button:hover {
+      color: var(--nude);
+    }
+
+    /* Carrito lateral derecho estilo KLO */
     .cart-drawer {
       position: fixed;
-      top: 66px;
-      right: 18px;
-      width: min(335px, calc(100vw - 36px));
-      max-height: min(460px, calc(100vh - 84px));
-      background: var(--rosado-tarjeta);
-      border: 1px solid var(--borde);
-      border-radius: 14px;
-      box-shadow: 0 16px 38px rgba(33, 13, 43, 0.15);
+      top: 0;
+      right: 0;
+      width: min(380px, 100vw);
+      height: 100vh;
+      background: var(--blanco);
+      color: var(--texto);
       z-index: 75;
-      padding: 18px;
+      padding: 24px 22px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      opacity: 0;
-      pointer-events: none;
-      transform: translateY(-8px) scale(0.98);
-      transition: opacity 0.2s ease, transform 0.22s ease;
+      transform: translateX(100%);
+      transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .cart-drawer.active {
-      opacity: 1;
-      pointer-events: auto;
-      transform: translateY(0) scale(1);
+      transform: translateX(0);
+    }
+
+    .cart-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--borde);
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--morado);
     }
 
     .cart-list {
       flex: 1;
       overflow-y: auto;
-      margin: 12px 0;
-      max-height: 220px;
+      margin: 16px 0;
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 10px;
     }
 
     .cart-item {
       background: var(--rosado-fondo);
       border: 1px solid var(--borde);
-      border-radius: 8px;
-      padding: 9px 11px;
+      border-radius: 6px;
+      padding: 11px 12px;
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 8px;
+    }
+
+    .cart-footer {
+      border-top: 1px solid var(--borde);
+      padding-top: 16px;
+    }
+
+    .cart-total-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--morado);
+      margin-bottom: 14px;
     }
 
     /* Modal conservado */
@@ -733,12 +747,12 @@
       background: var(--morado);
       color: var(--blanco);
       border: 1px solid rgba(234, 191, 169, 0.5);
-      border-radius: 8px;
-      padding: 10px 14px;
+      border-radius: 6px;
+      padding: 12px 14px;
       font-family: var(--font-sans);
       font-size: 11px;
       font-weight: 600;
-      letter-spacing: 0.14em;
+      letter-spacing: 0.16em;
       text-transform: uppercase;
       cursor: pointer;
       display: inline-flex;
@@ -797,11 +811,11 @@
 <body>
   <header class="topbar">
     <div class="topbar-left">
-      <button type="button" class="icon-circle-btn" onclick="openMenu()" aria-label="Abrir menú">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
-          <line x1="4" y1="7" x2="20" y2="7"/>
-          <line x1="4" y1="12" x2="16" y2="12"/>
-          <line x1="4" y1="17" x2="20" y2="17"/>
+      <button type="button" class="icon-btn" onclick="openMenu()" aria-label="Abrir menú">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round">
+          <line x1="3" y1="6.5" x2="21" y2="6.5"/>
+          <line x1="3" y1="12" x2="21" y2="12"/>
+          <line x1="3" y1="17.5" x2="21" y2="17.5"/>
         </svg>
       </button>
       <a href="#" class="brand-link">
@@ -811,8 +825,10 @@
 
     <div class="topbar-right">
       <button type="button" class="cart-trigger" onclick="openCart()" aria-label="Abrir carrito">
-        <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor">
-          <path d="M7 18c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm10 0c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zM6.2 6l.5 2.5h11.6l-1.2 5.5H8.3l-.3 1.5h10.2c.6 0 1-.4 1-1l1.5-7.2c.1-.7-.4-1.3-1.1-1.3H6.6L6.1 4.4C6 4 5.6 3.7 5.2 3.7H3.5c-.6 0-1 .4-1 1s.4 1 1 1h1l1.7.3z"/>
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="9" cy="20" r="1.25"/>
+          <circle cx="17.5" cy="20" r="1.25"/>
+          <path d="M2.5 4h2.2l2.3 11.2a1.4 1.4 0 0 0 1.4 1.1h9.2a1.4 1.4 0 0 0 1.4-1.1L21 7.5H6"/>
         </svg>
         <span id="cartCount">0</span>
       </button>
@@ -820,15 +836,11 @@
   </header>
 
   <section class="hero-wrap anim-hero">
-    <div class="hero-carousel">
-      <div id="heroSlideBox" class="slide-fade">
+    <div class="hero-carousel" id="heroCarousel">
+      <div id="heroSlideBox" class="hero-slide-content slide-fade">
         <img src="5.png" alt="Logo Del's SHOP" id="heroBannerImg" class="hero-banner-logo" />
-        <div class="hero-badge" id="heroBadge">Del's SHOP</div>
-        <h1 class="hero-phrase" id="heroPhrase">Realza tu figura con elegancia</h1>
-        <p class="hero-sub" id="heroSub">
-          Tallas XS a XL · Elige tu prenda y pide directo por WhatsApp.
-        </p>
-        <button type="button" class="hero-cta" onclick="document.getElementById('grid').scrollIntoView({ behavior: 'smooth' })">
+        <p id="heroPhrase" class="hero-phrase-fajas" style="display:none;"></p>
+        <button type="button" class="hero-cta-nude" onclick="document.getElementById('grid').scrollIntoView({ behavior: 'smooth' })">
           Ver Catálogo
         </button>
       </div>
@@ -858,29 +870,39 @@
 
   <aside class="menu-drawer" id="menuDrawer">
     <div>
-      <div class="menu-brand">
-        <span>Del's SHOP</span>
-        <button type="button" class="icon-circle-btn" onclick="closeAll()" aria-label="Cerrar menú">✕</button>
+      <div class="menu-header">
+        <span>Navegación</span>
+        <button type="button" class="icon-btn" style="color:#FFFFFF;" onclick="closeAll()" aria-label="Cerrar menú">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round">
+            <line x1="6" y1="6" x2="18" y2="18"/>
+            <line x1="18" y1="6" x2="6" y2="18"/>
+          </svg>
+        </button>
       </div>
       <div class="menu-links" id="menuLinks">
         <button type="button" onclick="resetAll(); closeAll();">Todo el Catálogo</button>
-        <button type="button" onclick="openCart();">Ver Carrito</button>
+        <button type="button" onclick="openCart();">Carrito</button>
       </div>
     </div>
-    <p style="font-size:11px; font-weight:400; color:#6A5D70;">Pedidos directos por WhatsApp</p>
+    <p style="font-size:11px; font-weight:300; color:rgba(255,255,255,0.65);">Del's SHOP · Pedidos por WhatsApp</p>
   </aside>
 
   <aside class="cart-drawer" id="cartDrawer">
     <div>
-      <div style="display:flex; justify-content:space-between; align-items:center; padding-bottom:10px; border-bottom:1px solid var(--borde);">
-        <span style="font-size:11px; font-weight:600; letter-spacing:0.18em; text-transform:uppercase; color:var(--morado);">Carrito</span>
-        <button type="button" class="icon-circle-btn" style="width:28px; height:28px; font-size:12px;" onclick="closeAll()" aria-label="Cerrar carrito">✕</button>
+      <div class="cart-header">
+        <span>Tu Carrito</span>
+        <button type="button" class="icon-btn" style="color:#341842;" onclick="closeAll()" aria-label="Cerrar carrito">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round">
+            <line x1="6" y1="6" x2="18" y2="18"/>
+            <line x1="18" y1="6" x2="6" y2="18"/>
+          </svg>
+        </button>
       </div>
       <div class="cart-list" id="cartList"></div>
     </div>
 
-    <div style="border-top:1px solid var(--borde); padding-top:12px;">
-      <div style="display:flex; justify-content:space-between; font-size:13px; font-weight:600; margin-bottom:10px;">
+    <div class="cart-footer">
+      <div class="cart-total-row">
         <span>Total</span>
         <span id="cartTotal">$0.00</span>
       </div>
@@ -894,7 +916,7 @@
   </aside>
 
   <div class="modal" id="productModal" role="dialog" aria-modal="true">
-    <button type="button" class="icon-circle-btn" style="position:absolute; top:12px; right:12px;" onclick="closeAll()" aria-label="Cerrar modal">✕</button>
+    <button type="button" class="icon-btn" style="position:absolute; top:12px; right:12px;" onclick="closeAll()" aria-label="Cerrar modal">✕</button>
     <div class="modal-grid">
       <div class="modal-pic">
         <img id="mImg" src="" alt="" />
@@ -944,18 +966,14 @@
 
     const SLIDES = [
       {
-        showLogo: true,
-        badge: "Del's SHOP",
-        phrase: "Realza tu figura con elegancia",
-        sub: "Tallas XS a XL · Elige tu prenda y pide directo por WhatsApp.",
-        isFajasPhrase: false
+        mode: "logo",
+        img: "5.png",
+        phrase: ""
       },
       {
-        showLogo: false,
-        badge: "Fajas Moldeadoras",
-        phrase: "Fajas que abrazan tus curvas con firmeza, suavidad y estilo cada día",
-        sub: "Ajuste cómodo y favorecedor en tallas XS, S, M, L y XL.",
-        isFajasPhrase: true
+        mode: "phrase",
+        img: "",
+        phrase: "Fajas que moldean tu silueta con elegancia y firmeza en cada movimiento"
       }
     ];
 
@@ -993,19 +1011,26 @@
     function goSlide(idx) {
       slideIdx = (idx + SLIDES.length) % SLIDES.length;
       const s = SLIDES[slideIdx];
-      const box = document.getElementById("heroSlideBox");
+      const carouselEl = document.getElementById("heroCarousel");
+      const boxEl = document.getElementById("heroSlideBox");
       const logoEl = document.getElementById("heroBannerImg");
       const phraseEl = document.getElementById("heroPhrase");
 
-      logoEl.style.display = s.showLogo ? "block" : "none";
-      document.getElementById("heroBadge").textContent = s.badge;
-      phraseEl.textContent = s.phrase;
-      phraseEl.className = s.isFajasPhrase ? "hero-phrase-fajas" : "hero-phrase";
-      document.getElementById("heroSub").textContent = s.sub;
+      if (s.mode === "logo") {
+        carouselEl.classList.remove("slide-fajas");
+        logoEl.style.display = "block";
+        logoEl.src = s.img;
+        phraseEl.style.display = "none";
+      } else {
+        carouselEl.classList.add("slide-fajas");
+        logoEl.style.display = "none";
+        phraseEl.style.display = "block";
+        phraseEl.textContent = s.phrase;
+      }
 
-      box.classList.remove("slide-fade");
-      void box.offsetWidth;
-      box.classList.add("slide-fade");
+      boxEl.classList.remove("slide-fade");
+      void boxEl.offsetWidth;
+      boxEl.classList.add("slide-fade");
 
       document.querySelectorAll("#carouselDots .carousel-dot").forEach((dot, i) => {
         dot.classList.toggle("active", i === slideIdx);
@@ -1160,7 +1185,7 @@
       count.textContent = String(units);
 
       if (!cart.length) {
-        list.innerHTML = '<p style="font-size:12px; color:#6A5D70; margin-top:12px;">Tu carrito está vacío.</p>';
+        list.innerHTML = '<p style="font-size:12px; color:#6A5D70; margin-top:14px;">Tu carrito está vacío.</p>';
         totalEl.textContent = "$0.00";
         return;
       }
